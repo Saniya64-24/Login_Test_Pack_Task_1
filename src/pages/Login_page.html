@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <!-- Username Field -->
+    <input type="text" id="username" placeholder="Username">
+    <p id="usernameError" class="error"></p>
+
+    <!-- Password Field -->
+    <input type="password" id="password" placeholder="Password">
+    <p id="passwordError" class="error"></p>
+
+    <button id="loginBtn" onclick="validateLogin()">Login</button>
+
+    <!-- Invalid credentials message -->
+    <p id="credentialError" class="global-error"></p>
+</div>
+
+<script>
+function validateLogin() {
+
+    var username = document.getElementById("username").value.trim();
+    var password = document.getElementById("password").value.trim();
+
+    var usernameError = document.getElementById("usernameError");
+    var passwordError = document.getElementById("passwordError");
+    var credentialError = document.getElementById("credentialError");
+
+    // Clear old messages
+    usernameError.innerHTML = "";
+    passwordError.innerHTML = "";
+    credentialError.innerHTML = "";
+
+    var isValid = true;
+
+    // Username empty
+    if (username === "") {
+        usernameError.innerHTML = "Username is required";
+        isValid = false;
+    }
+
+    // Password empty
+    if (password === "") {
+        passwordError.innerHTML = "Password is required";
+        isValid = false;
+    }
+
+    // Stop if validation fails
+    if (!isValid) {
+        return;
+    }
+
+    // Correct login
+    if (username === "admin" && password === "admin123") {
+        window.location.href = "dashboard.html";
+    }
+    else if (username !== "admin") {
+        credentialError.innerHTML = "Invalid username!";
+    }
+    else {
+        credentialError.innerHTML = "Invalid password!";
+    }
+}
+</script>
+
+</body>
+</html>
